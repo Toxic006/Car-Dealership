@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Motors - Premium Car Dealership</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gold-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            background: var(--accent-gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,800 1000,1000"/><polygon fill="rgba(255,255,255,0.05)" points="0,800 1000,600 1000,1000 0,1000"/></svg>');
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.7s forwards;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: var(--gold-gradient);
+            color: #333;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-car {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .floating-car:nth-child(1) { top: 10%; right: 10%; animation-delay: 0s; }
+        .floating-car:nth-child(2) { bottom: 20%; left: 5%; animation-delay: 2s; }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cars Section */
+        #cars {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .car-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 0;
+        }
+
+        .car-card:hover::before {
+            left: 0;
+            opacity: 0.1;
+        }
+
+        .car-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .car-image {
+            height: 250px;
+            background: #f0f0f0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+
+        .car-card-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .car-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .car-price {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .car-specs {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .view-details-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .view-details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 25px;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.4s ease;
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 25px 25px 0 0;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            background: none;
+            border: none;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .modal-car-image {
+            height: 300px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .modal-car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-car-details h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .modal-car-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--dark-gradient);
+            color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: var(--glass-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .about-visual {
+            height: 400px;
+            background: var(--glass-bg);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .about-visual span {
+            font-size: 5rem;
+            opacity: 0.7;
+        }
+
+        /* Reviews Section */
+        #reviews {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .reviews-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            font-size: 6rem;
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            opacity: 0.2;
+            color: #764ba2;
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .stars {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .review-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            color: #555;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-form {
+            background: var(--glass-bg);
+            padding: 3rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .submit-btn {
+            background: var(--gold-gradient);
+            color: #333;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .contact-info {
+            padding: 2rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            width: 50px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .cars-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding: 2rem;
+                transition: left 0.3s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1rem 0;
+            }
+
+            .nav-menu a {
+                font-size: 1.2rem;
+                padding: 1rem 2rem;
+            }
+
+            .hero h1 { 
+                font-size: 2.5rem; 
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            .cars-grid { 
+                grid-template-columns: 1fr; 
+                gap: 1.5rem;
+            }
+
+            .modal-body { 
+                grid-template-columns: 1fr; 
+                gap: 1.5rem;
+            }
+
+            .modal-content {
+                margin: 10% 10px;
+                max-height: 90vh;
+            }
+
+            .about-content { 
+                grid-template-columns: 1fr; 
+                gap: 2rem;
+            }
+
+            .contact-container { 
+                grid-template-columns: 1fr; 
+                gap: 2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-slider {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .car-card-content {
+                padding: 1.5rem;
+            }
+
+            .car-title {
+                font-size: 1.5rem;
+            }
+
+            .car-price {
+                font-size: 1.7rem;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">Elite Motors</div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                    <li><a href="#cars" onclick="closeMenu()">Cars</a></li>
+                    <li><a href="#about" onclick="closeMenu()">About</a></li>
+                    <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+                    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="floating-elements">
+            <div class="floating-car">🚗</div>
+            <div class="floating-car">🏎️</div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Drive Your Dreams</h1>
+                <p>Experience luxury, performance, and innovation with our premium collection of hand-selected vehicles</p>
+                <a href="#cars" class="cta-button">Explore Our Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section id="cars">
+        <div class="container">
+            <h2 class="section-title fade-in">Premium Collection</h2>
+            <p class="section-subtitle fade-in">Discover our handpicked selection of luxury vehicles</p>
+            
+            <div class="cars-grid">
+                <div class="car-card fade-in" onclick="openCarModal(0)">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mercedes-Benz C-Class" loading="lazy">
+                    </div>
+                    <div class="car-card-content">
+                        <h3 class="car-title">Mercedes-Benz C-Class</h3>
+                        <div class="car-price">$45,900</div>
+                        <div class="car-specs">2023 • Automatic • 25,000 miles • Premium Package</div>
+                        <button class="view-details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="car-card fade-in" onclick="openCarModal(1)">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="BMW 3 Series" loading="lazy">
+                    </div>
+                    <div class="car-card-content">
+                        <h3 class="car-title">BMW 3 Series</h3>
+                        <div class="car-price">$42,500</div>
+                        <div class="car-specs">2023 • Automatic • 18,500 miles • Sport Package</div>
+                        <button class="view-details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="car-card fade-in" onclick="openCarModal(2)">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Audi A4" loading="lazy">
+                    </div>
+                    <div class="car-card-content">
+                        <h3 class="car-title">Audi A4</h3>
+                        <div class="car-price">$38,900</div>
+                        <div class="car-specs">2022 • Automatic • 32,000 miles • Quattro AWD</div>
+                        <button class="view-details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="car-card fade-in" onclick="openCarModal(3)">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lexus ES 350" loading="lazy">
+                    </div>
+                    <div class="car-card-content">
+                        <h3 class="car-title">Lexus ES 350</h3>
+                        <div class="car-price">$41,200</div>
+                        <div class="car-specs">2023 • Automatic • 15,200 miles • Luxury Package</div>
+                        <button class="view-details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="car-card fade-in" onclick="openCarModal(4)">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tesla Model 3" loading="lazy">
+                    </div>
+                    <div class="car-card-content">
+                        <h3 class="car-title">Tesla Model 3</h3>
+                        <div class="car-price">$39,900</div>
+                        <div class="car-specs">2023 • Electric • 22,000 miles • Autopilot</div>
+                        <button class="view-details-btn">View Details</button>
+                    </div>
+                </div>
+
+                <div class="car-card fade-in" onclick="openCarModal(5)">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1619976215249-95ad3474c3f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Honda Accord" loading="lazy">
+                    </div>
+                    <div class="car-card-content">
+                        <h3 class="car-title">Honda Accord</h3>
+                        <div class="car-price">$28,500</div>
+                        <div class="car-specs">2022 • Automatic • 28,000 miles • Touring Trim</div>
+                        <button class="view-details-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Preview Modal -->
+    <div id="carModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" onclick="closeCarModal()">&times;</button>
+                <h2 id="modalCarTitle">Car Title</h2>
+            </div>
+            <div class="modal-body">
+                <div class="modal-car-image" id="modalCarImageContainer">
+                    <img id="modalCarImage" src="" alt="">
+                </div>
+                <div class="modal-car-details">
+                    <div class="modal-car-price" id="modalCarPrice">$0</div>
+                    <ul class="specs-list" id="modalSpecs">
+                        <li><span>Year:</span><span>2023</span></li>
+                        <li><span>Transmission:</span><span>Automatic</span></li>
+                        <li><span>Mileage:</span><span>25,000 miles</span></li>
+                        <li><span>Fuel Type:</span><span>Gasoline</span></li>
+                        <li><span>Engine:</span><span>2.0L Turbo</span></li>
+                        <li><span>Color:</span><span>Midnight Blue</span></li>
+                    </ul>
+                    <p class="modal-description" id="modalDescription">Premium luxury sedan with advanced safety features and cutting-edge technology.</p>
+                    <button class="cta-button" onclick="scrollToContact()">Contact Us About This Car</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About Elite Motors</h2>
+            <p class="section-subtitle fade-in">Excellence in automotive retail for over 25 years</p>
+            
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3>Redefining Luxury Car Experience</h3>
+                    <p>At Elite Motors, we've been setting the standard for premium automotive retail since 1998. Our commitment to excellence, transparency, and customer satisfaction has made us the trusted choice for discerning car buyers.</p>
+                    <p>We specialize in hand-selected, premium vehicles that undergo rigorous quality inspections. Every car in our showroom represents the perfect blend of luxury, performance, and reliability.</p>
+                    <p>Our team of automotive experts provides personalized service, ensuring you find not just a car, but your perfect driving companion.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <h4>🏆 Premium Quality</h4>
+                            <p>Certified vehicles only</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>💰 Best Prices</h4>
+                            <p>Competitive financing</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🔧 Full Service</h4>
+                            <p>Complete maintenance</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🤝 Trust</h4>
+                            <p>25+ years experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual fade-in">
+                    <span>🏢</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <div class="container">
+            <h2 class="section-title fade-in">What Our Customers Say</h2>
+            <p class="section-subtitle fade-in">Real experiences from satisfied customers</p>
+            
+            <div class="reviews-slider">
+                <div class="review-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Elite Motors exceeded my expectations! The team was professional, the car was immaculate, and the entire process was seamless. Couldn't be happier with my new Mercedes!</p>
+                    <div class="reviewer-name">Sarah Johnson</div>
+                </div>
+                
+                <div class="review-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Found my dream BMW at an incredible price. The financing options were flexible and the staff genuinely cared about finding me the perfect car. Highly recommended!</p>
+                    <div class="reviewer-name">Michael Chen</div>
+                </div>
+                
+                <div class="review-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Exceptional service from start to finish. The quality of their vehicles and attention to customer satisfaction is unmatched. This is where luxury meets reliability!</p>
+                    <div class="reviewer-name">Emily Rodriguez</div>
+                </div>
+                
+                <div class="review-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Best car buying experience ever! Transparent pricing, honest advice, and they worked within my budget. My Audi runs like a dream. Thank you Elite Motors!</p>
+                    <div class="reviewer-name">David Thompson</div>
+                </div>
+                
+                <div class="review-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Outstanding after-sales service! They continue to support me months after purchase. This level of care is what sets Elite Motors apart from the competition.</p>
+                    <div class="reviewer-name">Lisa Williams</div>
+                </div>
+                
+                <div class="review-card fade-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Third car from Elite Motors - they consistently deliver quality and service. My Tesla is perfect and their electric vehicle expertise is impressive!</p>
+                    <div class="reviewer-name">Robert Martinez</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Get In Touch</h2>
+            <p class="section-subtitle fade-in">Ready to find your perfect car? We're here to help</p>
+            
+            <div class="contact-container">
+                <div class="contact-form fade-in">
+                    <h3 style="margin-bottom: 2rem; font-size: 1.8rem;">Send Us a Message</h3>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="interest">Vehicle of Interest</label>
+                            <input type="text" id="interest" name="interest" placeholder="e.g., Mercedes-Benz C-Class">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="How can we help you find your perfect car?"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info fade-in">
+                    <h3 style="margin-bottom: 2rem; font-size: 1.8rem;">Visit Our Showroom</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Address</strong><br>
+                            123 Luxury Auto Boulevard<br>
+                            Elite City, EC 12345
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            (555) 123-CARS<br>
+                            (555) 123-2277
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@elitemotors.com<br>
+                            sales@elitemotors.com
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <strong>Hours</strong><br>
+                            Mon-Fri: 9:00 AM - 8:00 PM<br>
+                            Sat: 9:00 AM - 6:00 PM<br>
+                            Sun: 11:00 AM - 5:00 PM
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Car data with real specifications
+        const cars = [
+            {
+                title: "Mercedes-Benz C-Class",
+                price: "$45,900",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                year: "2023",
+                transmission: "9-Speed Automatic",
+                mileage: "25,000 miles",
+                fuel: "Premium Gasoline",
+                engine: "2.0L Turbo 4-Cylinder",
+                color: "Midnight Black Metallic",
+                description: "Experience luxury redefined with this pristine Mercedes-Benz C-Class. Features premium leather interior, advanced driver assistance systems, panoramic sunroof, and Mercedes-Benz's latest infotainment technology. Perfect for those who demand elegance and performance."
+            },
+            {
+                title: "BMW 3 Series",
+                price: "$42,500",
+                image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                year: "2023",
+                transmission: "8-Speed Automatic",
+                mileage: "18,500 miles",
+                fuel: "Premium Gasoline",
+                engine: "2.0L TwinPower Turbo",
+                color: "Alpine White",
+                description: "The ultimate driving machine awaits you. This BMW 3 Series combines sporty performance with luxurious comfort. Features include sport seats, BMW iDrive system, wireless charging, and the renowned BMW driving dynamics that make every journey extraordinary."
+            },
+            {
+                title: "Audi A4",
+                price: "$38,900",
+                image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                year: "2022",
+                transmission: "7-Speed S tronic",
+                mileage: "32,000 miles",
+                fuel: "Premium Gasoline",
+                engine: "2.0L TFSI Quattro",
+                color: "Brilliant Black",
+                description: "Sophisticated engineering meets elegant design in this Audi A4. Equipped with Quattro all-wheel drive, virtual cockpit plus, Bang & Olufsen sound system, and Audi's intuitive MMI infotainment. A perfect balance of comfort and performance."
+            },
+            {
+                title: "Lexus ES 350",
+                price: "$41,200",
+                image: "https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                year: "2023",
+                transmission: "8-Speed Automatic",
+                mileage: "15,200 miles",
+                fuel: "Regular Gasoline",
+                engine: "3.5L V6",
+                color: "Atomic Silver",
+                description: "Reliability meets luxury in this exceptional Lexus ES 350. Known for its whisper-quiet cabin, plush interior, advanced safety suite, and legendary Lexus reliability. Features include premium audio system, climate-controlled seats, and intuitive technology."
+            },
+            {
+                title: "Tesla Model 3",
+                price: "$39,900",
+                image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                year: "2023",
+                transmission: "Single-Speed Electric",
+                mileage: "22,000 miles",
+                fuel: "Electric (350+ miles range)",
+                engine: "Dual Motor AWD",
+                color: "Pearl White Multi-Coat",
+                description: "Step into the future with this cutting-edge Tesla Model 3. Features full self-driving capability, over-the-air updates, minimalist interior with 15-inch touchscreen, premium connectivity, and Tesla's industry-leading electric technology."
+            },
+            {
+                title: "Honda Accord",
+                price: "$28,500",
+                image: "https://images.unsplash.com/photo-1619976215249-95ad3474c3f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                year: "2022",
+                transmission: "CVT Automatic",
+                mileage: "28,000 miles",
+                fuel: "Regular Gasoline",
+                engine: "1.5L Turbo 4-Cylinder",
+                color: "Radiant Red Metallic",
+                description: "Practical meets premium in this Honda Accord Touring. Excellent fuel economy, spacious interior, Honda Sensing safety suite, leather-trimmed seating, and exceptional build quality. Perfect for families who value reliability and comfort."
+            }
+        ];
+
+        // Mobile menu functionality
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('active');
+        }
+
+        // Modal functions
+        function openCarModal(carIndex) {
+            const car = cars[carIndex];
+            const modal = document.getElementById('carModal');
+            
+            document.getElementById('modalCarTitle').textContent = car.title;
+            document.getElementById('modalCarPrice').textContent = car.price;
+            document.getElementById('modalCarImage').src = car.image;
+            document.getElementById('modalCarImage').alt = car.title;
+            document.getElementById('modalDescription').textContent = car.description;
+            
+            const specs = document.getElementById('modalSpecs');
+            specs.innerHTML = `
+                <li><span>Year:</span><span>${car.year}</span></li>
+                <li><span>Transmission:</span><span>${car.transmission}</span></li>
+                <li><span>Mileage:</span><span>${car.mileage}</span></li>
+                <li><span>Fuel Type:</span><span>${car.fuel}</span></li>
+                <li><span>Engine:</span><span>${car.engine}</span></li>
+                <li><span>Color:</span><span>${car.color}</span></li>
+            `;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCarModal() {
+            const modal = document.getElementById('carModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function scrollToContact() {
+            closeCarModal();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            
+            // Simulate form submission with success animation
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.style.background = 'var(--accent-gradient)';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.textContent = 'Message Sent! ✓';
+                submitBtn.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    alert(`Thank you, ${name}! Your message has been sent successfully. We'll contact you at ${email} within 24 hours.`);
+                    event.target.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = 'var(--gold-gradient)';
+                    submitBtn.disabled = false;
+                }, 1000);
+            }, 1500);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        function updateNavbar() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'var(--glass-bg)';
+                navbar.style.boxShadow = 'none';
+            }
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -10px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Initialize observers and event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Observe fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Add scroll event listener
+            window.addEventListener('scroll', updateNavbar);
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('carModal');
+                if (event.target === modal) {
+                    closeCarModal();
+                }
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const navMenu = document.getElementById('navMenu');
+                const mobileBtn = document.querySelector('.mobile-menu-btn');
+                
+                if (!navMenu.contains(event.target) && !mobileBtn.contains(event.target)) {
+                    navMenu.classList.remove('active');
+                }
+            });
+
+            // Add keyboard support
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeCarModal();
+                    closeMenu();
+                }
+            });
+
+            // Add loading states for images
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+            });
+
+            // Add touch support for mobile
+            let touchStartY = 0;
+            document.addEventListener('touchstart', function(e) {
+                touchStartY = e.touches[0].clientY;
+            });
+
+            document.addEventListener('touchmove', function(e) {
+                const touchY = e.touches[0].clientY;
+                const touchDiff = touchStartY - touchY;
+                
+                // Close mobile menu on upward swipe
+                if (touchDiff > 50) {
+                    closeMenu();
+                }
+            });
+        });
+
+        // Add performance optimizations
+        let ticking = false;
+        
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            requestTick();
+        });
+
+        // Lazy loading fallback for older browsers
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
